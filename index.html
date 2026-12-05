@@ -8,6 +8,13 @@
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
+    <script src="https://unpkg.com/@vkontakte/vk-bridge@2.15.0/dist/index.umd.js"></script>
+    <script>
+      if (new URLSearchParams(location.search).has("vk_app_id") && window.vkBridge) {
+        window.fishingVkBridgeReady = window.vkBridge.send("VKWebAppInit")
+          .then(() => window.vkBridge);
+      }
+    </script>
     <div id="unity-container" class="unity-desktop">
       <div id="unity-fullscreen-container">
         <canvas id="unity-canvas" width="960" height="600" tabindex="-1"></canvas>
