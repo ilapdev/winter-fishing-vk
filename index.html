@@ -8,11 +8,12 @@
     <link rel="stylesheet" href="TemplateData/style.css">
   </head>
   <body>
-    <script src="https://unpkg.com/@vkontakte/vk-bridge@2.15.0/dist/index.umd.js"></script>
+    <script src="Build/vk-bridge.umd.js"></script>
     <script>
-      if (new URLSearchParams(location.search).has("vk_app_id") && window.vkBridge) {
-        window.fishingVkBridgeReady = window.vkBridge.send("VKWebAppInit")
-          .then(() => window.vkBridge);
+      const fishingBridge = window.vkBridge && (window.vkBridge.default || window.vkBridge);
+      if (new URLSearchParams(location.search).has("vk_app_id") && fishingBridge) {
+        window.fishingVkBridgeReady = fishingBridge.send("VKWebAppInit")
+          .then(() => fishingBridge);
       }
     </script>
     <div id="unity-container" class="unity-desktop">
